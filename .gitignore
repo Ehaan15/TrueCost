@@ -1,0 +1,21 @@
+# Python bytecode caches - regenerated automatically every run
+__pycache__/
+*.pyc
+
+# Test runner cache
+.pytest_cache/
+
+# Created by "pip install -e ." - build metadata, not source code
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+
+# Personal Claude Code permissions for this machine (not project settings)
+.claude/settings.local.json
+
+# Secrets - never commit API keys or database passwords
+.env
