@@ -4,7 +4,15 @@ A decision tool for real estate options where the advertised number is not
 the real cost. See `CLAUDE.md` for the full project spec, architecture, and
 hard rules.
 
-## Phase 1 (this phase)
+## Status
+
+- **Phase 1 - done.** Financial core for commercial leases (below).
+- **Phase 2 - done.** PostgreSQL schema, seed data and checks in `db/`.
+  See [`db/README.md`](db/README.md) for the table diagram and the
+  reasoning behind each design decision.
+- **Phase 3 - next.** Lease PDF extraction with a confirmation step.
+
+## Phase 1
 
 Pure Python financial core for commercial leases. No AI, no database, no
 API, no UI — see `.claude/plans` (or ask) for the approved Phase 1 plan and
