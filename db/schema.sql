@@ -107,3 +107,140 @@ CREATE TABLE lease_option (
             AND deposit_amount >= 0 AND deposit_months_held >= 0)
     )
 );
+
+
+-- -----------------------------------------------------------------------------
+-- escalation: how one rent figure grows (Python: EscalationSchedule and its
+-- three subclasses). Each option has one for base rent and one for
+-- additional rent.
+--
+-- One table with a type column, not three tables (one per subclass): the
+-- three types share almost everything, and a CHECK keeps each type's own
+-- column filled in and the others empty. Rejected: three tables, which would
+-- make "load this option's escalations" a three-way UNION.
+-- -----------------------------------------------------------------------------
+CREATE TABLE escalation (
+    escalation_id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    lease_option_id         BIGINT  NOT NULL REFERENCES lease_option ON DELETE CASCADE,
+    applies_to              TEXT    NOT NULL,
+    escalation_type         TEXT    NOT NULL,
+    annual_rate             NUMERIC(8,6),    -- fixed_percent only, e.g. 0.030000 = 3%
+    annual_increase_per_sqft NUMERIC(12,4),  -- fixed_step only, e.g. 1.0000 = +$1/sqft/yr
+
+    CONSTRAINT applies_to_valid CHECK (applies_to IN ('base_rent', 'additional_rent')),
+    CONSTRAINT escalation_type_valid CHECK (escalation_type IN ('fixed_percent', 'fixed_step', 'explicit')),
+    CONSTRAINT type_specific_columns CHECK (
+        (escalation_type = 'fixed_percent' AND annual_rate IS NOT NULL AND annual_rate > -1
+             AND annual_increase_per_sqft IS NULL)
+        OR (escalation_type = 'fixed_step' AND annual_increase_per_sqft IS NOT NULL AND annual_rate IS NULL)
+        OR (escalation_type = 'explicit' AND annual_rate IS NULL AND annual_increase_per_sqft IS NULL)
+    ),
+    -- At most one base_rent and one additional_rent escalation per option.
+    -- ("At least one" can't be a CHECK - it spans rows; the Phase 4 loader
+    -- refuses an option that is missing one.)
+    CONSTRAINT one_per_option_and_kind UNIQUE (lease_option_id, applies_to),
+    -- Lets escalation_rate point at (id, type) together - see below.
+    CONSTRAINT id_and_type_unique UNIQUE (escalation_id, escalation_type)
+);
+
+
+-- -----------------------------------------------------------------------------
+-- escalation_rate: one year's growth rate, for 'explicit' escalations only
+-- (Python: ExplicitEscalation.rate_per_year). A child table, not an array
+-- column, so the design stays in first normal form (1NF).
+--
+-- The rule "only explicit escalations have rows here" spans two tables, which
+-- a CHECK can't see. Trick: this table carries escalation_type, fixed to
+-- 'explicit' by a CHECK, and the foreign key matches (id, type) together - so
+-- a row can only attach to an escalation whose type is 'explicit'.
+-- -----------------------------------------------------------------------------
+CREATE TABLE escalation_rate (
+    escalation_id   BIGINT   NOT NULL,
+    escalation_type TEXT     NOT NULL DEFAULT 'explicit',
+    year_index      SMALLINT NOT NULL,   -- 1 = growth from lease year 1 into year 2
+    rate            NUMERIC(8,6) NOT NULL,
+
+    PRIMARY KEY (escalation_id, year_index),
+    FOREIGN KEY (escalation_id, escalation_type)
+        REFERENCES escalation (escalation_id, escalation_type) ON DELETE CASCADE,
+    CONSTRAINT only_for_explicit CHECK (escalation_type = 'explicit'),
+    CONSTRAINT year_index_positive CHECK (year_index >= 1),
+    CONSTRAINT rate_above_minus_100_percent CHECK (rate > -1)
+);
+
+
+-- -----------------------------------------------------------------------------
+-- free_rent_period: one rent-free window, upfront or mid-term
+-- (Python: FreeRentPeriod).
+-- -----------------------------------------------------------------------------
+CREATE TABLE free_rent_period (
+    free_rent_period_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    lease_option_id     BIGINT  NOT NULL REFERENCES lease_option ON DELETE CASCADE,
+    start_month         INTEGER NOT NULL,   -- 0-based, from lease start
+    duration_months     INTEGER NOT NULL,
+    abates              TEXT    NOT NULL DEFAULT 'base',   -- 'gross' = base + additional rent
+
+    CONSTRAINT start_not_negative CHECK (start_month >= 0),
+    CONSTRAINT duration_positive  CHECK (duration_months > 0),
+    CONSTRAINT abates_valid       CHECK (abates IN ('base', 'gross'))
+);
+
+
+-- -----------------------------------------------------------------------------
+-- one_time_cost: moving costs, brokerage, legal fees (Python: OneTimeCost).
+-- -----------------------------------------------------------------------------
+CREATE TABLE one_time_cost (
+    one_time_cost_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    lease_option_id  BIGINT  NOT NULL REFERENCES lease_option ON DELETE CASCADE,
+    month            INTEGER NOT NULL,
+    amount           NUMERIC(16,2) NOT NULL,
+    label            TEXT    NOT NULL,
+
+    CONSTRAINT month_not_negative CHECK (month >= 0),
+    CONSTRAINT amount_not_negative CHECK (amount >= 0),
+    CONSTRAINT label_not_blank CHECK (btrim(label) <> '')
+);
+
+
+-- -----------------------------------------------------------------------------
+-- scenario: a saved comparison and its assumptions (Python: ScoringContext's
+-- discount_rate, horizon_months and the mitigation_recovery_rate extra).
+-- These are analyst assumptions, not lease terms - that's why they live here
+-- and not on lease_option.
+-- -----------------------------------------------------------------------------
+CREATE TABLE scenario (
+    scenario_id      BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name             TEXT        NOT NULL,
+    discount_rate    NUMERIC(8,6) NOT NULL,
+    horizon_months   INTEGER,                -- NULL = stay the full term
+    mitigation_recovery_rate NUMERIC(5,4) NOT NULL DEFAULT 0,
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+    CONSTRAINT discount_rate_range CHECK (discount_rate >= 0 AND discount_rate <= 1),
+    CONSTRAINT horizon_positive CHECK (horizon_months IS NULL OR horizon_months > 0),
+    CONSTRAINT recovery_rate_range CHECK (mitigation_recovery_rate BETWEEN 0 AND 1)
+);
+
+
+-- -----------------------------------------------------------------------------
+-- scenario_option: which options a scenario compares. A junction table,
+-- because one lease can appear in many comparisons (many-to-many).
+-- The composite primary key stops the same option being added twice.
+-- -----------------------------------------------------------------------------
+CREATE TABLE scenario_option (
+    scenario_id     BIGINT NOT NULL REFERENCES scenario ON DELETE CASCADE,
+    lease_option_id BIGINT NOT NULL REFERENCES lease_option ON DELETE CASCADE,
+    PRIMARY KEY (scenario_id, lease_option_id)
+);
+
+
+-- -----------------------------------------------------------------------------
+-- Indexes on foreign keys. Postgres indexes primary keys and UNIQUE columns
+-- automatically, but NOT foreign keys. Without these, "get this option's
+-- free-rent periods" - and every cascading delete - scans the whole table.
+-- (escalation.lease_option_id is already covered by its UNIQUE constraint;
+-- scenario_option.scenario_id by its primary key.)
+-- -----------------------------------------------------------------------------
+CREATE INDEX free_rent_period_option_idx ON free_rent_period (lease_option_id);
+CREATE INDEX one_time_cost_option_idx    ON one_time_cost (lease_option_id);
+CREATE INDEX scenario_option_option_idx  ON scenario_option (lease_option_id);
