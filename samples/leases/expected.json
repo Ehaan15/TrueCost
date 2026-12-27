@@ -1,0 +1,752 @@
+{
+ "king-st-net-offer.pdf": {
+  "fields": {
+   "property_label": {
+    "status": "stated",
+    "value": "Suite 1400, Harbourline Centre, King Street West, Toronto, Ontario",
+    "basis": null,
+    "confidence": "high",
+    "quote": "Suite 1400, Harbourline Centre, King Street West, Toronto, Ontario.",
+    "page": 1
+   },
+   "currency": {
+    "status": "stated",
+    "value": "CAD",
+    "basis": null,
+    "confidence": "high",
+    "quote": "All amounts in this Offer are in Canadian dollars.",
+    "page": 1
+   },
+   "area_unit": {
+    "status": "stated",
+    "value": "sqft",
+    "basis": null,
+    "confidence": "high",
+    "quote": "The Rentable Area of the Premises is 10,000 square feet.",
+    "page": 1
+   },
+   "rentable_area": {
+    "status": "stated",
+    "value": "10000",
+    "basis": null,
+    "confidence": "high",
+    "quote": "The Rentable Area of the Premises is 10,000 square feet.",
+    "page": 1
+   },
+   "usable_area": {
+    "status": "stated",
+    "value": "8500",
+    "basis": null,
+    "confidence": "high",
+    "quote": "The Usable Area of the Premises is 8,500 square feet.",
+    "page": 1
+   },
+   "term": {
+    "status": "stated",
+    "value": "10",
+    "basis": "years",
+    "confidence": "high",
+    "quote": "Ten (10) years, commencing on the Commencement Date.",
+    "page": 1
+   },
+   "face_rent": {
+    "status": "stated",
+    "value": "30.00",
+    "basis": "per_year",
+    "confidence": "high",
+    "quote": "$30.00 per square foot of Rentable Area per annum, net",
+    "page": 1
+   },
+   "payment_frequency": {
+    "status": "stated",
+    "value": "monthly",
+    "basis": null,
+    "confidence": "high",
+    "quote": "payable in equal monthly instalments in advance",
+    "page": 1
+   },
+   "base_rent_escalation_type": {
+    "status": "stated",
+    "value": "fixed_percent",
+    "basis": null,
+    "confidence": "high",
+    "quote": "Basic Rent shall increase by three percent (3%) on each anniversary of the Commencement Date.",
+    "page": 1
+   },
+   "base_rent_escalation_amount": {
+    "status": "stated",
+    "value": "3",
+    "basis": "percent",
+    "confidence": "high",
+    "quote": "Basic Rent shall increase by three percent (3%) on each anniversary",
+    "page": 1
+   },
+   "base_rent_escalation_interval": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "additional_rent_structure": {
+    "status": "stated",
+    "value": "net",
+    "basis": null,
+    "confidence": "high",
+    "quote": "$30.00 per square foot of Rentable Area per annum, net",
+    "page": 1
+   },
+   "additional_rent": {
+    "status": "stated",
+    "value": "18.00",
+    "basis": "per_year",
+    "confidence": "high",
+    "quote": "estimated for the first lease year at $18.00 per square foot of Rentable Area per annum",
+    "page": 1
+   },
+   "additional_rent_escalation": {
+    "status": "stated",
+    "value": "2.5",
+    "basis": "percent",
+    "confidence": "medium",
+    "quote": "Additional Rent will increase by approximately 2.5% per annum",
+    "page": 1
+   },
+   "base_year_opex": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "ti_allowance": {
+    "status": "stated",
+    "value": "50.00",
+    "basis": "per_area",
+    "confidence": "high",
+    "quote": "a tenant improvement allowance of $50.00 per square foot of Rentable Area",
+    "page": 1
+   },
+   "early_termination_after": {
+    "status": "stated",
+    "value": "60",
+    "basis": "months",
+    "confidence": "high",
+    "quote": "effective on or after the last day of the 60th month of the Term",
+    "page": 1
+   },
+   "early_termination_penalty": {
+    "status": "stated",
+    "value": "150000",
+    "basis": "amount",
+    "confidence": "high",
+    "quote": "payment of a termination fee of $150,000",
+    "page": 1
+   },
+   "lock_in": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "lock_in_notice": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "security_deposit": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "deposit_refundable": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   }
+  },
+  "free_rent_periods": [
+   {
+    "start_month": "1",
+    "duration_months": "4",
+    "abates": "base",
+    "confidence": "high",
+    "quote": "Basic Rent shall be abated for the first four (4) months of the Term.",
+    "page": 1
+   },
+   {
+    "start_month": "61",
+    "duration_months": "2",
+    "abates": "gross",
+    "confidence": "high",
+    "quote": "both Basic Rent and Additional Rent shall be abated for months 61 and 62 of the Term.",
+    "page": 1
+   }
+  ]
+ },
+ "bay-st-gross-term-sheet.pdf": {
+  "fields": {
+   "property_label": {
+    "status": "stated",
+    "value": "Floor 22, Lakeview Commerce Place, Bay Street, Toronto, Ontario",
+    "basis": null,
+    "confidence": "high",
+    "quote": "Floor 22, Lakeview Commerce Place, Bay Street, Toronto, Ontario.",
+    "page": 1
+   },
+   "currency": {
+    "status": "stated",
+    "value": "CAD",
+    "basis": null,
+    "confidence": "high",
+    "quote": "Canadian dollars.",
+    "page": 1
+   },
+   "area_unit": {
+    "status": "stated",
+    "value": "sqft",
+    "basis": null,
+    "confidence": "high",
+    "quote": "8,000 square feet.",
+    "page": 1
+   },
+   "rentable_area": {
+    "status": "stated",
+    "value": "8000",
+    "basis": null,
+    "confidence": "high",
+    "quote": "8,000 square feet.",
+    "page": 1
+   },
+   "usable_area": {
+    "status": "stated",
+    "value": "7000",
+    "basis": null,
+    "confidence": "high",
+    "quote": "7,000 square feet.",
+    "page": 1
+   },
+   "term": {
+    "status": "stated",
+    "value": "60",
+    "basis": "months",
+    "confidence": "high",
+    "quote": "60 months.",
+    "page": 1
+   },
+   "face_rent": {
+    "status": "stated",
+    "value": "52.00",
+    "basis": "per_year",
+    "confidence": "high",
+    "quote": "$52.00 per square foot of Rentable Area per annum, full service gross",
+    "page": 1
+   },
+   "payment_frequency": {
+    "status": "stated",
+    "value": "monthly",
+    "basis": null,
+    "confidence": "high",
+    "quote": "Payable monthly in advance.",
+    "page": 1
+   },
+   "base_rent_escalation_type": {
+    "status": "stated",
+    "value": "fixed_step",
+    "basis": null,
+    "confidence": "high",
+    "quote": "Gross Rent shall increase by $1.00 per square foot per annum on each anniversary",
+    "page": 1
+   },
+   "base_rent_escalation_amount": {
+    "status": "stated",
+    "value": "1.00",
+    "basis": "per_year",
+    "confidence": "high",
+    "quote": "Gross Rent shall increase by $1.00 per square foot per annum",
+    "page": 1
+   },
+   "base_rent_escalation_interval": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "additional_rent_structure": {
+    "status": "stated",
+    "value": "full_service_gross",
+    "basis": null,
+    "confidence": "high",
+    "quote": "full service gross, inclusive of Operating Costs and Realty Taxes for the 2027 Base Year",
+    "page": 1
+   },
+   "additional_rent": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "additional_rent_escalation": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "base_year_opex": {
+    "status": "stated",
+    "value": "19.50",
+    "basis": "per_year",
+    "confidence": "high",
+    "quote": "The Landlord's estimate of 2027 Operating Costs and Realty Taxes is $19.50 per square foot.",
+    "page": 1
+   },
+   "ti_allowance": {
+    "status": "stated",
+    "value": "200000",
+    "basis": "lump_sum",
+    "confidence": "high",
+    "quote": "a fixed allowance of $200,000 towards the Tenant's leasehold improvements",
+    "page": 1
+   },
+   "early_termination_after": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "early_termination_penalty": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "lock_in": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "lock_in_notice": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "security_deposit": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "deposit_refundable": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   }
+  },
+  "free_rent_periods": [
+   {
+    "start_month": "1",
+    "duration_months": "3",
+    "abates": "base",
+    "confidence": "high",
+    "quote": "The Tenant shall receive three (3) months of net rent free at the start of the Term.",
+    "page": 1
+   }
+  ]
+ },
+ "gurugram-term-sheet.pdf": {
+  "fields": {
+   "property_label": {
+    "status": "stated",
+    "value": "8th Floor, Tower B, Aravali Business Park, Golf Course Road, Gurugram, Haryana",
+    "basis": null,
+    "confidence": "high",
+    "quote": "8th Floor, Tower B, Aravali Business Park, Golf Course Road, Gurugram, Haryana.",
+    "page": 1
+   },
+   "currency": {
+    "status": "stated",
+    "value": "INR",
+    "basis": null,
+    "confidence": "high",
+    "quote": "Indian Rupees (INR).",
+    "page": 1
+   },
+   "area_unit": {
+    "status": "stated",
+    "value": "sqft",
+    "basis": null,
+    "confidence": "high",
+    "quote": "20,000 sq. ft. (chargeable area).",
+    "page": 1
+   },
+   "rentable_area": {
+    "status": "stated",
+    "value": "20000",
+    "basis": null,
+    "confidence": "high",
+    "quote": "20,000 sq. ft. (chargeable area).",
+    "page": 1
+   },
+   "usable_area": {
+    "status": "stated",
+    "value": "14000",
+    "basis": null,
+    "confidence": "high",
+    "quote": "14,000 sq. ft.",
+    "page": 1
+   },
+   "term": {
+    "status": "stated",
+    "value": "9",
+    "basis": "years",
+    "confidence": "high",
+    "quote": "9 years from the Rent Commencement Date.",
+    "page": 1
+   },
+   "face_rent": {
+    "status": "stated",
+    "value": "125",
+    "basis": "per_month",
+    "confidence": "high",
+    "quote": "Rs. 125 per sq. ft. per month on the Super Built-up Area",
+    "page": 1
+   },
+   "payment_frequency": {
+    "status": "stated",
+    "value": "quarterly",
+    "basis": null,
+    "confidence": "high",
+    "quote": "payable quarterly in advance.",
+    "page": 1
+   },
+   "base_rent_escalation_type": {
+    "status": "stated",
+    "value": "periodic_percent",
+    "basis": null,
+    "confidence": "high",
+    "quote": "15% on the last paid rent every 3 years.",
+    "page": 1
+   },
+   "base_rent_escalation_amount": {
+    "status": "stated",
+    "value": "15",
+    "basis": "percent",
+    "confidence": "high",
+    "quote": "15% on the last paid rent every 3 years.",
+    "page": 1
+   },
+   "base_rent_escalation_interval": {
+    "status": "stated",
+    "value": "3",
+    "basis": "years",
+    "confidence": "high",
+    "quote": "15% on the last paid rent every 3 years.",
+    "page": 1
+   },
+   "additional_rent_structure": {
+    "status": "stated",
+    "value": "net",
+    "basis": null,
+    "confidence": "medium",
+    "quote": "Rs. 20 per sq. ft. per month on the Super Built-up Area, payable separately",
+    "page": 1
+   },
+   "additional_rent": {
+    "status": "stated",
+    "value": "20",
+    "basis": "per_month",
+    "confidence": "high",
+    "quote": "Rs. 20 per sq. ft. per month on the Super Built-up Area, payable separately",
+    "page": 1
+   },
+   "additional_rent_escalation": {
+    "status": "stated",
+    "value": "5",
+    "basis": "percent",
+    "confidence": "high",
+    "quote": "escalating at 5% per annum.",
+    "page": 1
+   },
+   "base_year_opex": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "ti_allowance": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "early_termination_after": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "early_termination_penalty": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "lock_in": {
+    "status": "stated",
+    "value": "36",
+    "basis": "months",
+    "confidence": "high",
+    "quote": "36 months for the Lessee.",
+    "page": 1
+   },
+   "lock_in_notice": {
+    "status": "stated",
+    "value": "3",
+    "basis": "months",
+    "confidence": "high",
+    "quote": "the Lessee may terminate by giving 3 months' written notice.",
+    "page": 1
+   },
+   "security_deposit": {
+    "status": "stated",
+    "value": "6",
+    "basis": "months_of_base_rent",
+    "confidence": "high",
+    "quote": "Interest-free refundable security deposit equivalent to 6 months' rent",
+    "page": 1
+   },
+   "deposit_refundable": {
+    "status": "stated",
+    "value": "yes",
+    "basis": null,
+    "confidence": "high",
+    "quote": "Interest-free refundable security deposit equivalent to 6 months' rent, refundable on expiry of the lease.",
+    "page": 1
+   }
+  },
+  "free_rent_periods": []
+ },
+ "gurugram-term-sheet-scanned.pdf": {
+  "fields": {
+   "property_label": {
+    "status": "stated",
+    "value": "8th Floor, Tower B, Aravali Business Park, Golf Course Road, Gurugram, Haryana",
+    "basis": null,
+    "confidence": "high",
+    "quote": "8th Floor, Tower B, Aravali Business Park, Golf Course Road, Gurugram, Haryana.",
+    "page": 1
+   },
+   "currency": {
+    "status": "stated",
+    "value": "INR",
+    "basis": null,
+    "confidence": "high",
+    "quote": "Indian Rupees (INR).",
+    "page": 1
+   },
+   "area_unit": {
+    "status": "stated",
+    "value": "sqft",
+    "basis": null,
+    "confidence": "high",
+    "quote": "20,000 sq. ft. (chargeable area).",
+    "page": 1
+   },
+   "rentable_area": {
+    "status": "stated",
+    "value": "20000",
+    "basis": null,
+    "confidence": "high",
+    "quote": "20,000 sq. ft. (chargeable area).",
+    "page": 1
+   },
+   "usable_area": {
+    "status": "stated",
+    "value": "14000",
+    "basis": null,
+    "confidence": "high",
+    "quote": "14,000 sq. ft.",
+    "page": 1
+   },
+   "term": {
+    "status": "stated",
+    "value": "9",
+    "basis": "years",
+    "confidence": "high",
+    "quote": "9 years from the Rent Commencement Date.",
+    "page": 1
+   },
+   "face_rent": {
+    "status": "stated",
+    "value": "125",
+    "basis": "per_month",
+    "confidence": "high",
+    "quote": "Rs. 125 per sq. ft. per month on the Super Built-up Area",
+    "page": 1
+   },
+   "payment_frequency": {
+    "status": "stated",
+    "value": "quarterly",
+    "basis": null,
+    "confidence": "high",
+    "quote": "payable quarterly in advance.",
+    "page": 1
+   },
+   "base_rent_escalation_type": {
+    "status": "stated",
+    "value": "periodic_percent",
+    "basis": null,
+    "confidence": "high",
+    "quote": "15% on the last paid rent every 3 years.",
+    "page": 1
+   },
+   "base_rent_escalation_amount": {
+    "status": "stated",
+    "value": "15",
+    "basis": "percent",
+    "confidence": "high",
+    "quote": "15% on the last paid rent every 3 years.",
+    "page": 1
+   },
+   "base_rent_escalation_interval": {
+    "status": "stated",
+    "value": "3",
+    "basis": "years",
+    "confidence": "high",
+    "quote": "15% on the last paid rent every 3 years.",
+    "page": 1
+   },
+   "additional_rent_structure": {
+    "status": "stated",
+    "value": "net",
+    "basis": null,
+    "confidence": "medium",
+    "quote": "Rs. 20 per sq. ft. per month on the Super Built-up Area, payable separately",
+    "page": 1
+   },
+   "additional_rent": {
+    "status": "stated",
+    "value": "20",
+    "basis": "per_month",
+    "confidence": "high",
+    "quote": "Rs. 20 per sq. ft. per month on the Super Built-up Area, payable separately",
+    "page": 1
+   },
+   "additional_rent_escalation": {
+    "status": "stated",
+    "value": "5",
+    "basis": "percent",
+    "confidence": "high",
+    "quote": "escalating at 5% per annum.",
+    "page": 1
+   },
+   "base_year_opex": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "ti_allowance": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "early_termination_after": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "early_termination_penalty": {
+    "status": "not_stated",
+    "value": null,
+    "basis": null,
+    "confidence": "high",
+    "quote": null,
+    "page": null
+   },
+   "lock_in": {
+    "status": "stated",
+    "value": "36",
+    "basis": "months",
+    "confidence": "high",
+    "quote": "36 months for the Lessee.",
+    "page": 1
+   },
+   "lock_in_notice": {
+    "status": "stated",
+    "value": "3",
+    "basis": "months",
+    "confidence": "high",
+    "quote": "the Lessee may terminate by giving 3 months' written notice.",
+    "page": 1
+   },
+   "security_deposit": {
+    "status": "stated",
+    "value": "6",
+    "basis": "months_of_base_rent",
+    "confidence": "high",
+    "quote": "Interest-free refundable security deposit equivalent to 6 months' rent",
+    "page": 1
+   },
+   "deposit_refundable": {
+    "status": "stated",
+    "value": "yes",
+    "basis": null,
+    "confidence": "high",
+    "quote": "Interest-free refundable security deposit equivalent to 6 months' rent, refundable on expiry of the lease.",
+    "page": 1
+   }
+  },
+  "free_rent_periods": []
+ }
+}
