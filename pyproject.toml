@@ -3,9 +3,14 @@ name = "truecost"
 version = "0.1.0"
 description = "Decision tool for real estate options where the advertised number is not the real cost."
 requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40",       # Claude API client (Phase 3 extraction only)
+    "pypdf>=4.0",            # reads PDF text, to check the AI's quotes
+    "python-dotenv>=1.0",    # loads the API key from a local .env file
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "reportlab>=4.0", "Pillow>=10.0"]  # reportlab + Pillow build the sample PDFs
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

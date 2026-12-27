@@ -10,7 +10,42 @@ hard rules.
 - **Phase 2 - done.** PostgreSQL schema, seed data and checks in `db/`.
   See [`db/README.md`](db/README.md) for the table diagram and the
   reasoning behind each design decision.
-- **Phase 3 - next.** Lease PDF extraction with a confirmation step.
+- **Phase 3 - done.** Reads a lease PDF with the Claude API, checks the
+  answers, and has a person confirm every field (below).
+- **Phase 4 - next.** FastAPI endpoints over the engine and database.
+
+## Phase 3: reading lease documents
+
+```
+python -m truecost.extraction samples/leases/gurugram-term-sheet.pdf
+```
+
+1. The PDF is sent to Claude, which fills in a fixed form: for every term,
+   the value **as written** (in the document's own units), a confidence
+   level, the exact quote it came from, and the page.
+2. Python checks each answer: the quote must really be in the PDF and the
+   number must really be in the quote. Problems are flagged.
+3. You review every field in the terminal: accept, edit, or mark it as not
+   in the lease. Nothing is calculated until every field is confirmed;
+   `convert.py` refuses otherwise.
+4. Python does every conversion (monthly to annual rent, years to months,
+   "6 months' rent" to an amount) and shows both headline numbers.
+
+The AI only copies; it never calculates, ranks or recommends (hard rule 1).
+
+**Setup:** create an API key at console.anthropic.com, then make a file
+called `.env` in the project folder containing
+`ANTHROPIC_API_KEY=sk-ant-...`. `.env` is in `.gitignore`, so the key never
+reaches GitHub.
+
+**Samples:** `samples/leases/` holds three fictional documents (Toronto
+net, Toronto gross, Gurugram) plus a scanned copy, and `expected.json`,
+the correct answer for every field. Rebuild them with
+`python samples/make_samples.py`.
+
+**Accuracy check** (calls the real API, costs a few cents):
+`python -m truecost.extraction.evaluate` scores the AI field by field
+against the answer key. The unit tests never call the API.
 
 ## Phase 1
 
